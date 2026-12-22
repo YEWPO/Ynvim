@@ -1,32 +1,12 @@
-vim.opt.relativenumber = true
-vim.opt.number = true
-vim.opt.expandtab = true
-vim.opt.tabstop = 2
-vim.opt.shiftwidth = 2
-vim.opt.completeopt = { "menu", "menuone", "noselect" }
-vim.g.loaded_newtrw = 1
-vim.g.loaded_netrwPlugin = 1
-vim.opt.termguicolors = true
+if vim.fn.has("nvim-0.12") == 0 then
+  vim.notify("Ynvim requires Neovim 0.12 or later", vim.log.levels.ERROR)
+  return
+end
 
-local signs = { Error = " ", Warn = " ", Hint = " ", Info = " " }
-vim.diagnostic.config({
-  virtual_text = true,
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = signs.Error,
-      [vim.diagnostic.severity.WARN] = signs.Warn,
-      [vim.diagnostic.severity.INFO] = signs.Info,
-      [vim.diagnostic.severity.HINT] = signs.Hint,
-    },
-    linehl = {
-      [vim.diagnostic.severity.ERROR] = 'ErrorMsg',
-      [vim.diagnostic.severity.WARN] = 'WarningMsg',
-    },
-    numhl = {
-      [vim.diagnostic.severity.ERROR] = 'ErrorMsg',
-      [vim.diagnostic.severity.WARN] = 'WarningMsg',
-    },
-  },
-})
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
-require("main")
+require("core.options")
+require("core.keymaps")
+require("core.autocmds")
+require("core.lazy")

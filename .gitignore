@@ -1,1 +1,4 @@
-*.json
+*.log
+*.swp
+*.swo
+.luarc.json
